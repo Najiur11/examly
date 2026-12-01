@@ -27,7 +27,18 @@ export async function updateSession(request: NextRequest) {
   );
 
   // Refreshes the session. Do not remove this line.
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // Not logged in? Keep them out of the dashboards.
+  const path = request.nextUrl.pathname;
+  const isPrivate = path.startsWith("/teacher") || path.startsWith("/student");
+  if (!user && isPrivate) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
 
   return supabaseResponse;
 }

@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Examly brand colors */
+@theme {
+  --color-brand: #3346e0;
+  --color-brand-dark: #2433b8;
+  --color-ink: #101436;
+  --color-marker: #ffb224;
+  --color-paper: #f6f6f2;
+  --color-mist: #e6e8f5;
+  --color-muted: #4a4f70;
+  --color-line: #e3e5f0;
+  --color-correct: #0b7a5e;
+  --color-wrong: #d1343a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
