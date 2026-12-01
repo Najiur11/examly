@@ -1,10 +1,12 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { homeFor, type CurrentUser, type Role } from "@/lib/auth-types";
 
 // Reads the logged-in user and their profile. Sends to /login if not logged in.
 export async function getCurrentUser(): Promise<CurrentUser> {
+  await connection();
   const supabase = createClient(await cookies());
 
   const {
