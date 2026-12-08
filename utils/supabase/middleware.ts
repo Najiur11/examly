@@ -33,7 +33,7 @@ export async function updateSession(request: NextRequest) {
 
   // Not logged in? Keep them out of the dashboards.
   const path = request.nextUrl.pathname;
-  const isPrivate = path.startsWith("/teacher") || path.startsWith("/student");
+  const isPrivate = ["/teacher", "/student", "/exam"].some((p) => path.startsWith(p));
   if (!user && isPrivate) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";

@@ -141,7 +141,7 @@ export async function getExam(id: string) {
 
   const { data: attempts } = await supabase
     .from("attempts")
-    .select("id, started_at, submitted_at, student_id, profiles(full_name), results(score, max_score)")
+    .select("id, started_at, submitted_at, student_id, profiles(full_name), results(score, max_score), attempt_events(count)")
     .eq("exam_id", id)
     .order("started_at", { ascending: true });
 
@@ -163,6 +163,7 @@ export async function getExam(id: string) {
         submittedAt: (a.submitted_at as string | null) ?? null,
         score: result ? Number(result.score) : null,
         maxScore: result ? Number(result.max_score) : null,
+        tabLeaves: countOf(a.attempt_events),
       };
     }),
   };

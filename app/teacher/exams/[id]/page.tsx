@@ -175,6 +175,7 @@ async function ExamDetail({ params }: { params: Promise<{ id: string }> }) {
                   <th className="px-5 py-3 sm:px-7">Student</th>
                   <th className="px-3 py-3">Started</th>
                   <th className="px-3 py-3">Status</th>
+                  <th className="px-3 py-3">Left tab</th>
                   <th className="px-5 py-3 text-right sm:px-7">Score</th>
                 </tr>
               </thead>
@@ -187,6 +188,9 @@ async function ExamDetail({ params }: { params: Promise<{ id: string }> }) {
                     </td>
                     <td className="px-3 py-3">
                       {a.submittedAt ? <Badge tone="green">Submitted</Badge> : <Badge tone="amber">In progress</Badge>}
+                    </td>
+                    <td className="px-3 py-3">
+                      {a.tabLeaves > 0 ? <Badge tone="red">{a.tabLeaves}×</Badge> : <span className="text-muted">–</span>}
                     </td>
                     <td className="px-5 py-3 text-right font-display font-bold sm:px-7">
                       {a.score === null ? "–" : `${a.score} / ${a.maxScore}`}
