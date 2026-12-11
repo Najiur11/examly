@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useT } from "@/components/i18n";
 import { useActionState, useState, useSyncExternalStore } from "react";
 import { useFormStatus } from "react-dom";
 import { Icon } from "@/components/icons";
@@ -15,8 +16,9 @@ export function useIsClient() {
 
 export function LocalTime({ iso, withTime = true }: { iso: string; withTime?: boolean }) {
   const isClient = useIsClient();
+  const locale = useLocale();
   const text = isClient
-    ? new Date(iso).toLocaleString(undefined, {
+    ? new Date(iso).toLocaleString(locale, {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -27,6 +29,7 @@ export function LocalTime({ iso, withTime = true }: { iso: string; withTime?: bo
 }
 
 export function CopyButton({ value, label = "Copy" }: { value: string; label?: string }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -40,11 +43,11 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
           setCopied(false);
         }
       }}
-      className="inline-flex h-9 items-center gap-1.5 rounded-lg border-[1.5px] border-line bg-white px-3 text-xs font-semibold transition hover:border-ink"
+      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border-[1.5px] border-line bg-surface px-3 text-xs font-semibold text-ink transition hover:border-ink"
       aria-label={`${label} ${value}`}
     >
       <Icon name={copied ? "check" : "copy"} size={14} />
-      {copied ? "Copied" : label}
+      {copied ? t("Copied") : label}
     </button>
   );
 }
@@ -110,7 +113,7 @@ export function ActionButton({
         {icon ? <Icon name={icon} size={16} /> : null}
         {pending ? pendingLabel : label}
       </button>
-      {state?.error ? <span role="alert" className="max-w-xs text-right text-xs font-medium text-wrong">{state.error}</span> : null}
+      {state?.error ? <span role="alert" className="max-w-xs text-end text-xs font-medium text-wrong">{state.error}</span> : null}
     </form>
   );
 }

@@ -5,13 +5,17 @@ export const btn = {
   primary:
     "inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60",
   secondary:
-    "inline-flex h-11 items-center justify-center gap-2 rounded-xl border-[1.5px] border-line bg-white px-4 text-sm font-semibold text-ink transition hover:border-ink disabled:opacity-60",
+    "inline-flex h-11 items-center justify-center gap-2 rounded-xl border-[1.5px] border-line bg-surface px-4 text-sm font-semibold text-ink transition hover:border-ink disabled:opacity-60",
   danger:
     "inline-flex h-10 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold text-wrong transition hover:bg-wrong/10 disabled:opacity-60",
 };
 
+// Narrow number box (marks, minutes): same look as inputClass, fixed width set by the caller
+export const smallInputClass =
+  "h-11 shrink-0 rounded-xl border-[1.5px] border-line bg-surface px-3 text-base outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15";
+
 export const inputClass =
-  "h-11 w-full rounded-xl border-[1.5px] border-line bg-white px-4 text-base outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15";
+  "h-11 w-full rounded-xl border-[1.5px] border-line bg-surface px-4 text-base outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15";
 
 export function PageHeader({
   title,
@@ -34,7 +38,7 @@ export function PageHeader({
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-3xl border border-line bg-white p-5 sm:p-7 ${className}`}>{children}</section>;
+  return <section className={`rounded-3xl border border-line bg-surface p-5 sm:p-7 ${className}`}>{children}</section>;
 }
 
 export function EmptyState({ icon, title, text }: { icon: IconName; title: string; text: string }) {
@@ -84,12 +88,12 @@ export function examStatus(startsAt: string, endsAt: string, now: number): ExamS
   return "Ended";
 }
 
-export function StatusBadge({ status }: { status: ExamStatus }) {
+export function StatusBadge({ status, t = (s: string) => s }: { status: ExamStatus; t?: (s: string) => string }) {
   const tone = status === "Live" ? "green" : status === "Scheduled" ? "blue" : "gray";
   return (
     <Badge tone={tone}>
       {status === "Live" ? <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-correct" /> : null}
-      {status}
+      {t(status)}
     </Badge>
   );
 }

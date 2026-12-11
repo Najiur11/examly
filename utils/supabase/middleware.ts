@@ -33,12 +33,24 @@ export async function updateSession(request: NextRequest) {
 
   // Not logged in? Keep them out of the dashboards.
   const path = request.nextUrl.pathname;
-  const isPrivate = ["/teacher", "/student", "/exam"].some((p) => path.startsWith(p));
+  const isPrivate = ["/teacher", "/student", "/exam", "/parent", "/admin", "/welcome", "/notifications", "/settings", "/join", "/institute"].some((p) =>
+    path.startsWith(p)
+  );
   if (!user && isPrivate) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
   }
 
+  // A random id for this browser, used by exams that allow one device only
+  if (!request.cookies.get("examly-device")) {
+    supabaseResponse.cookies.set("examly-device", crypto.randomUUID(), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 24 * 365 * 2,
+      path: "/",
+    });
+  }
   return supabaseResponse;
 }

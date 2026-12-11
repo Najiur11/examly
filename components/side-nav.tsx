@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons";
@@ -7,9 +8,10 @@ import { Icon, type IconName } from "@/components/icons";
 export type NavItem = { href: string; label: string; icon: IconName; exact?: boolean };
 
 export function SideNav({ items }: { items: NavItem[] }) {
+  const t = useT();
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="overflow-x-auto px-3 pb-3 lg:flex-1 lg:overflow-visible lg:px-3 lg:pb-0">
+    <nav aria-label={t("Main")} className="overflow-x-auto px-3 pb-3 lg:flex-1 lg:overflow-visible lg:px-3 lg:pb-0">
       <ul className="flex gap-1 lg:flex-col">
         {items.map((item) => {
           const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);

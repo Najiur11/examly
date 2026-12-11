@@ -1,0 +1,41 @@
+name: Bug report
+description: Something doesn't work the way it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Log in as a teacher
+        2. Open …
+        3. Click …
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Which account type?
+      options: [Teacher, Student, Parent, Institute admin, Super admin, Not logged in]
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options: [English, বাংলা, 中文, Español, العربية]
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Android, Safari on iPhone…
+  - type: textarea
+    id: screens
+    attributes:
+      label: Screenshots
+      description: Drag images here. Please hide any keys or personal data.

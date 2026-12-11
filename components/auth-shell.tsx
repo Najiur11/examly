@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/logo";
+import { LangSwitch } from "@/components/i18n";
 
 export function AuthShell({
   title,
@@ -13,10 +14,11 @@ export function AuthShell({
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <div className="mb-8 flex justify-center">
+        <div className="mb-8 flex items-center justify-between gap-3">
           <Logo />
+          <LangSwitch />
         </div>
-        <div className="rounded-3xl border border-line bg-white p-8 shadow-[0_24px_60px_rgba(16,20,54,0.08)]">
+        <div className="rounded-3xl border border-line bg-surface p-8 shadow-[0_24px_60px_rgba(16,20,54,0.08)]">
           <h1 className="font-display text-3xl font-bold tracking-tight">{title}</h1>
           <p className="mt-2 text-muted">{subtitle}</p>
           <div className="mt-8">{children}</div>
@@ -48,7 +50,7 @@ export function Field({
         type={type}
         autoComplete={autoComplete}
         required
-        className="h-12 rounded-xl border-[1.5px] border-line bg-white px-4 text-base outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15"
+        className="h-12 rounded-xl border-[1.5px] border-line bg-surface px-4 text-base outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15"
       />
     </div>
   );

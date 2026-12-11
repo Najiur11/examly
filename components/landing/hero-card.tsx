@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
 
@@ -26,6 +27,7 @@ const demo = [
 
 // An animated mock of the student exam screen: picks answers, saves, moves on.
 export function HeroExamCard() {
+  const t = useT();
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(24 * 60 + 18);
@@ -55,19 +57,19 @@ export function HeroExamCard() {
   return (
     <div className="relative" aria-hidden="true">
       <div className="absolute -inset-6 -z-10 rounded-[40px] bg-brand/10 blur-2xl" />
-      <div className="rounded-[28px] border border-line bg-white p-5 shadow-[0_30px_80px_rgba(16,20,54,0.14)] sm:p-7">
+      <div className="rounded-[28px] border border-line bg-surface p-5 shadow-[0_30px_80px_rgba(16,20,54,0.14)] sm:p-7">
         <div className="flex items-center justify-between gap-3">
           <span key={item.subject} className="animate-pop text-sm font-semibold text-muted">
-            {item.subject}
+            {t(item.subject)}
           </span>
-          <span className="flex items-center gap-2 rounded-full bg-ink px-3 py-1.5 text-sm font-semibold text-white tabular-nums">
+          <span className="flex items-center gap-2 rounded-full bg-night px-3 py-1.5 text-sm font-semibold text-white tabular-nums">
             <Icon name="clock" size={15} className="text-marker" />
             {mm}:{ss}
           </span>
         </div>
 
         <div className="mt-5 flex flex-col gap-2">
-          <span className="text-xs font-semibold text-muted">Question {qNumber} of 20</span>
+          <span className="text-xs font-semibold text-muted">{t("Question")}{" "}{qNumber} {t("of 20")}</span>
           <div className="h-1.5 rounded-full bg-mist">
             <div
               className="h-1.5 rounded-full bg-brand transition-all duration-700"
@@ -77,7 +79,7 @@ export function HeroExamCard() {
         </div>
 
         <p key={item.q} className="mt-5 min-h-[3.5rem] animate-fade-up text-base font-medium leading-relaxed sm:text-lg">
-          {item.q}
+          {t(item.q)}
         </p>
 
         <ul className="mt-4 flex flex-col gap-2">
@@ -96,7 +98,7 @@ export function HeroExamCard() {
                     on ? "border-[6px] border-brand bg-marker" : "border-[#b8bcd6]"
                   }`}
                 />
-                {o}
+                <span dir="auto">{t(o)}</span>
               </li>
             );
           })}
@@ -109,24 +111,23 @@ export function HeroExamCard() {
             }`}
           >
             <Icon name="check" size={16} />
-            Saved just now
-          </span>
-          <span className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white">Next</span>
+            {t("Saved just now")}</span>
+          <span className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white">{t("Next")}</span>
         </div>
       </div>
 
-      <div className="absolute -top-11 left-4 hidden animate-float items-center gap-2 rounded-2xl border border-line bg-white px-4 py-3 shadow-lg sm:flex">
+      <div className="absolute -top-11 start-4 hidden animate-float items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3 shadow-lg sm:flex">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-correct/10 text-correct">
           <Icon name="check" size={16} />
         </span>
-        <span className="text-sm font-semibold">Auto-graded instantly</span>
+        <span className="text-sm font-semibold">{t("Auto-graded instantly")}</span>
       </div>
       <div
-        className="absolute -right-4 -bottom-6 hidden animate-float items-center gap-2 rounded-2xl bg-ink px-4 py-3 text-white shadow-lg sm:flex"
+        className="absolute -end-4 -bottom-6 hidden animate-float items-center gap-2 rounded-2xl bg-night px-4 py-3 text-white shadow-lg sm:flex"
         style={{ animationDelay: "-3s" }}
       >
         <Icon name="shield" size={18} className="text-marker" />
-        <span className="text-sm font-semibold">Fair-play on</span>
+        <span className="text-sm font-semibold">{t("Fair-play on")}</span>
       </div>
     </div>
   );

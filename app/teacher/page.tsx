@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n-server";
 import { Suspense } from "react";
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
@@ -16,6 +17,7 @@ export default function TeacherOverviewPage() {
 }
 
 async function Overview() {
+  const t = await getT();
   const user = await requireRole("teacher");
   const [counts, upcoming] = await Promise.all([
     getOverviewCounts(user.id),
@@ -24,29 +26,28 @@ async function Overview() {
   const now = nowMs();
 
   const stats: { label: string; value: number; icon: IconName; href: string }[] = [
-    { label: "Classes", value: counts.classes, icon: "classes", href: "/teacher/classes" },
-    { label: "Students", value: counts.students, icon: "users", href: "/teacher/classes" },
-    { label: "Questions", value: counts.questions, icon: "questions", href: "/teacher/questions" },
-    { label: "Exams", value: counts.exams, icon: "exams", href: "/teacher/exams" },
+    { label: t("Classes"), value: counts.classes, icon: "classes", href: "/teacher/classes" },
+    { label: t("Students"), value: counts.students, icon: "users", href: "/teacher/classes" },
+    { label: t("Questions"), value: counts.questions, icon: "questions", href: "/teacher/questions" },
+    { label: t("Exams"), value: counts.exams, icon: "exams", href: "/teacher/exams" },
   ];
 
   const steps = [
-    { done: counts.classes > 0, title: "Create a class", text: "Get a join code to share with students.", href: "/teacher/classes" },
-    { done: counts.questions > 0, title: "Add questions", text: "Build your reusable question bank.", href: "/teacher/questions" },
-    { done: counts.exams > 0, title: "Schedule an exam", text: "Pick questions, set the time window.", href: "/teacher/exams" },
+    { done: counts.classes > 0, title: t("Create a class"), text: t("Get a join code to share with students."), href: "/teacher/classes" },
+    { done: counts.questions > 0, title: t("Add questions"), text: t("Build your reusable question bank."), href: "/teacher/questions" },
+    { done: counts.exams > 0, title: t("Schedule an exam"), text: t("Pick questions, set the time window."), href: "/teacher/exams" },
   ];
   const allDone = steps.every((s) => s.done);
 
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        title={`Welcome, ${user.fullName || "teacher"}`}
-        subtitle="Here’s what’s happening across your classes."
+        title={user.fullName ? t("Welcome, {name}", { name: user.fullName }) : t("Welcome")}
+        subtitle={t("Here’s what’s happening across your classes.")}
         action={
           <Link href="/teacher/exams" className={btn.primary}>
             <Icon name="plus" size={18} />
-            New exam
-          </Link>
+            {t("New exam")}</Link>
         }
       />
 
@@ -56,7 +57,7 @@ async function Overview() {
             key={s.label}
             href={s.href}
             style={{ animationDelay: `${i * 70}ms` }}
-            className="group animate-fade-up rounded-3xl border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_40px_rgba(16,20,54,0.08)] sm:p-6"
+            className="group animate-fade-up rounded-3xl border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_16px_40px_rgba(16,20,54,0.08)] sm:p-6"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mist text-brand transition group-hover:bg-brand group-hover:text-white">
               <Icon name={s.icon} size={20} />
@@ -70,13 +71,12 @@ async function Overview() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Card>
           <div className="mb-5 flex items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-bold">Upcoming &amp; live exams</h2>
+            <h2 className="font-display text-xl font-bold">{t("Upcoming & live exams")}</h2>
             <Link href="/teacher/exams" className="text-sm font-semibold text-brand hover:underline">
-              View all
-            </Link>
+              {t("View all")}</Link>
           </div>
           {upcoming.length === 0 ? (
-            <EmptyState icon="exams" title="Nothing scheduled" text="Exams you schedule will show up here with their status." />
+            <EmptyState icon="exams" title={t("Nothing scheduled")} text={t("Exams you schedule will show up here with their status.")} />
           ) : (
             <ul className="flex flex-col divide-y divide-line">
               {upcoming.map((e) => (
@@ -88,7 +88,7 @@ async function Overview() {
                         {e.className} · <LocalTime iso={e.starts_at} />
                       </p>
                     </div>
-                    <StatusBadge status={examStatus(e.starts_at, e.ends_at, now)} />
+                    <StatusBadge status={examStatus(e.starts_at, e.ends_at, now)} t={t} />
                   </Link>
                 </li>
               ))}
@@ -96,10 +96,10 @@ async function Overview() {
           )}
         </Card>
 
-        <Card className={allDone ? "bg-ink text-white" : ""}>
-          <h2 className="font-display text-xl font-bold">{allDone ? "You’re all set" : "Get started"}</h2>
+        <Card className={allDone ? "border-ink bg-night! text-white" : ""}>
+          <h2 className="font-display text-xl font-bold">{allDone ? t("You’re all set") : t("Get started")}</h2>
           <p className={`mt-1 text-sm ${allDone ? "text-white/70" : "text-muted"}`}>
-            {allDone ? "Your first exam is in place. Students can join with your class code." : "Three steps to your first exam."}
+            {allDone ? t("Your first exam is in place. Students can join with your class code.") : t("Three steps to your first exam.")}
           </p>
           <ol className="mt-5 flex flex-col gap-3">
             {steps.map((s, i) => (

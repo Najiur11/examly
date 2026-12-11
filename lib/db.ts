@@ -1,7 +1,11 @@
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 
+// Every page that reads the database is per-request: connection() tells Next.js so,
+// which also allows the Supabase client to use the clock (token expiry checks).
 export async function db() {
+  await connection();
   return createClient(await cookies());
 }
 
