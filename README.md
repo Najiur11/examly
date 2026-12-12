@@ -35,7 +35,7 @@ Build question papers, run timed exams, grade them automatically and follow ever
 
 ## 🚀 Live demo
 
-> Add your deployed link here, e.g. `https://examly.vercel.app`
+> **👉 [examly-sigma.vercel.app](https://examly-sigma.vercel.app)**
 
 On the home page or the login page, press **Teacher**, **Student** or **Parent** under *Try the live demo*. No sign-up is needed, and the sample data resets every few hours.
 
